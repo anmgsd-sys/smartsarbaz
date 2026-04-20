@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Менің Отаным — Қазақстан</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    color: #222;
+}
+
+.hero {
+    height: 60vh;
+    background: url('https://kazgazeta.kz/media/media/IMG_6084.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    padding: 0 20px;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.container {
+    max-width: 900px;
+    background: white;
+    margin: -60px auto 30px;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.section {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.stories {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.story {
+    text-align: center;
+    min-width: 80px;
+    cursor: pointer;
+}
+
+.story img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 3px solid orange;
+    object-fit: cover;
+}
+
+.story p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 240px;
+    min-height: 70px;
+    background: #f8f8f8;
+    border-radius: 20px;
+    padding: 10px 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.3s;
+    font-size: 15px;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+}
+
+.btn img {
+    width: 40px;
+}
+
+.viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.phone {
+    width: 300px;
+    height: 550px;
+    background: black;
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+}
+
+.phone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.progress {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: white;
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1100;
+}
+
+.popup-content {
+    background: white;
+    width: 500px;
+    max-width: 90%;
+    margin: 80px auto;
+    padding: 20px;
+    border-radius: 15px;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.content-image {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 12px;
+    display: block;
+    margin: 10px 0;
+}
+
+.info-grid {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.info-card {
+    background: linear-gradient(135deg, #f8fbff, #eef6ff);
+    border: 1px solid #dbe9f6;
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: 0 8px 20px rgba(0, 80, 140, 0.08);
+}
+
+.info-card h3 {
+    margin: 0 0 10px;
+    color: #0b4f7a;
+    font-size: 18px;
+}
+
+.info-card ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.info-card li {
+    margin-bottom: 6px;
+}
+
+.fitness-intro {
+    background: #fff7e8;
+    border-left: 5px solid #f59e0b;
+    padding: 14px 16px;
+    border-radius: 14px;
+    margin: 14px 0 18px;
+}
+
+.plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.plan-table th,
+.plan-table td {
+    border: 1px solid #e5e7eb;
+    padding: 12px;
+    vertical-align: top;
+    text-align: left;
+}
+
+.plan-table th {
+    background: #0b6aa2;
+    color: white;
+}
+
+.plan-table tr:nth-child(even) td {
+    background: #f8fbff;
+}
+
+.mini-note {
+    color: #4b5563;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, #0b6aa2, #1597d2);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(11, 106, 162, 0.2);
+    transition: transform 0.2s;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.test-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.test-meta {
+    background: #eef7ff;
+    border: 1px solid #d4e8f7;
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.test-list {
+    display: grid;
+    gap: 16px;
+}
+
+.question-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+}
+
+.question-card.correct {
+    border-color: #22c55e;
+    background: #f0fdf4;
+}
+
+.question-card.incorrect {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+.question-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.option-item {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.option-item input {
+    margin-right: 10px;
+}
+
+.answer-note {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.score-box {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #e6f7ec, #f3fbf6);
+    border: 1px solid #c7ecd2;
+}
+
+.help-box {
+    background: linear-gradient(135deg, #fff9e9, #fff4d6);
+    border: 1px solid #f4df9b;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.help-disclaimer {
+    background: #fff4f4;
+    border: 1px solid #f3c5c5;
+    color: #7f1d1d;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+}
+
+.help-form {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.help-textarea {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    border: 1px solid #d1d5db;
+    border-radius: 14px;
+    padding: 14px;
+    font: inherit;
+    box-sizing: border-box;
+    background: #fffdf8;
+}
+
+.help-response {
+    margin-top: 16px;
+    background: #f8fbff;
+    border: 1px solid #d8e8f8;
+    border-radius: 16px;
+    padding: 16px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+@media (max-width: 640px) {
+    .hero {
+        font-size: 24px;
+        height: 45vh;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .section,
+    .container {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+
+    .plan-table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    🇰🇿 Менің Отаным — Қазақстан
+</div>
+
+<div class="container">
+    <div class="stories">
+        <div class="story" onclick="openStory(0)">
+            <img src="https://borovoe.kz/upload/medialibrary/7e3/jlky9sp68k52cry33plyz1xxv45nzt7m.jpg" alt="Бурабай">
+            <p>Бурабай</p>
+        </div>
+        <div class="story" onclick="openStory(1)">
+            <img src="https://ticketon.kz/files/media/charyn0052%D0%B0.png" alt="Шарын">
+            <p>Шарын</p>
+        </div>
+        <div class="story" onclick="openStory(2)">
+            <img src="https://azattyq-ruhy.kz/cache/imagine/1200/uploads/news/2021/09/16/61433b66db539082175332.jpg" alt="Көлсай">
+            <p>Көлсай</p>
+        </div>
+        <div class="story" onclick="openStory(3)">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%2C%D0%9C%D0%B5%D1%87%D1%82%D0%B0%2C%D0%9A%D1%80%D0%B0%D1%81%D0%B0%D0%B2%D0%B8%D1%86%D0%B0.jpg" alt="Алтай">
+            <p>Алтай</p>
+        </div>
+        <div class="story" onclick="openStory(4)">
+            <img src="https://7kun.kz/uploads/posts/1718884293_Bw19MuQKEZKFCFz4r60soKiJHG8viiY-/image/post7.jpeg" alt="Баянауыл">
+            <p>Баянауыл</p>
+        </div>
+        <div class="story" onclick="openStory(5)">
+            <img src="https://adebiportal.kz/storage/tmp/resize/news/1200_0_8b4ff591f50f927964b4ad8441abf252.jpg" alt="Қарқаралы">
+            <p>Қарқаралы</p>
+        </div>
+        <div class="story" onclick="openStory(6)">
+            <img src="https://qazaqadebieti.kz/wp-content/uploads/2017/01/c4ca4238a0b923820dcc509a6f75849b.jpg" alt="Ақсу-Жабағылы қорығы">
+            <p>Ақсу-Жабағылы</p>
+        </div>
+        <div class="story" onclick="openStory(7)">
+            <img src="https://qamshy.kz/image/2023/05/10/crop-32_59_422x750_2021_09_17_crop-8_10_516x788_210213132601029a3752849i.jpg" alt="Маңғыстау">
+            <p>Маңғыстау</p>
+        </div>
+        <div class="story" onclick="openStory(8)">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Kazakhstan_Altay.jpg" alt="Қатонқарағай">
+            <p>Қатонқарағай</p>
+        </div>
+        <div class="story" onclick="openStory(9)">
+            <img src="https://kompastour.com/useruploads/regions/region_dd4e8787fe.jpg" alt="Алакөл">
+            <p>Алакөл</p>
+        </div>
+        <div class="story" onclick="openStory(10)">
+            <img src="https://uaqyt.kz/wp-content/uploads/2022/09/27.04.2018.1.jpg" alt="Сайрам-Өгем ұлттық паркі">
+            <p>Сайрам-Өгем</p>
+        </div>
+        <div class="story" onclick="openStory(11)">
+            <img src="https://qaz.ulysmedia.kz/cache/imagine/380x220/uploads/news/2025/08/27/68af0c074c05a712192963.jpeg" alt="Қапшағай">
+            <p>Қапшағай</p>
+        </div>
+        <div class="story" onclick="openStory(12)">
+            <img src="https://qazaqgeography.kz/assets/media/altyn-emel-natsionalnyy-park/img-4390-2.jpg" alt="Алтын Емел ұлттық паркі">
+            <p>Алтын Емел</p>
+        </div>
+        <div class="story" onclick="openStory(13)">
+            <img src="https://qazaqgeography.kz/assets/media/kategoriya-korgalzhynskiy-prirodnyy-zapovednik/korgalzhinskij.jpg" alt="Қорғалжын">
+            <p>Қорғалжын</p>
+        </div>
+    </div>
+
+    <div class="menu">
+        <div class="btn" onclick="openSection('kazakhstan')">
+            <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Қазақстан туралы">
+            Қазақстан туралы
+        </div>
+
+        <div class="btn" onclick="openSection('military')">
+            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Әскери-патриоттық">
+            Әскери-патриоттық
+        </div>
+
+        <div class="btn" onclick="openSection('test')">
+            <img src="https://cdn-icons-png.flaticon.com/512/3405/3405801.png" alt="Тест">
+            Тест
+        </div>
+
+        <div class="btn" onclick="openSection('help')">
+            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828970.png" alt="Көмек">
+            Көмек
+        </div>
+    </div>
+</div>
+
+<div class="viewer" id="viewer" onclick="nextStory()">
+    <div class="phone">
+        <div class="progress">
+            <div class="progress-bar" id="bar"></div>
+        </div>
+        <img id="storyImg" alt="Story image">
+    </div>
+</div>
+
+<div id="kazakhstanSection" class="section" style="display:none;">
+    <h2>🇰🇿 Қазақстан туралы</h2>
+    <p>Қазақстан Шығыс Еуропа мен Орталық Азияда орналасқан мемлекет. Батысында Еділдің төменгі ағысынан, шығысында Алтай тауларынан, солтүстіктегі Батыс Сібір жазығынан, оңтүстіктегі Қызылқұм шөлі мен Тянь-Шань тау жүйесіне дейін созылады.</p>
+    <p>Қазақстан бес мемлекетпен шекаралас. Солтүстігі мен батысында Ресеймен, оңтүстігінде Түрікменстан, Өзбекстан және Қырғызстанмен, шығысында Қытаймен шектеседі. Мұхитқа тікелей шыға алмайтын мемлекеттердің ішінде Қазақстан ең үлкені.</p>
+    <h3>🗺️ Карта</h3>
+    <img class="content-image" src="https://ir.ozone.ru/s3/multimedia-1-j/6970537387.jpg" alt="Қазақстан картасы">
+    <h3>📊 Халық саны (1991–2026)</h3>
+    <canvas id="populationChart"></canvas>
+    <h3>🇰🇿 Қазақстан</h3>
+    <img class="content-image" src="https://0088.kz/image/catalog/Plakat/14000270_1.jpg" alt="Қазақстан">
+</div>
+
+<div id="militarySection" class="section" style="display:none;">
+    <h2>🪖 Әскери-патриоттық</h2>
+    <div class="menu">
+        <div class="btn" onclick="openMilitary('ant')">📜 Әскери ант</div>
+        <div class="btn" onclick="openMilitary('tartip')">⚖️ Әскери тәртіп</div>
+        <div class="btn" onclick="openMilitary('dagdy')">🧭 Әскери дағдылар</div>
+        <div class="btn" onclick="openMilitary('fitness')">🏃 Физикалық дайындық</div>
+    </div>
+</div>
+
+<div id="testSection" class="section" style="display:none;">
+    <div class="test-header">
+        <div>
+            <h2>📝 Қазақстан туралы тест</h2>
+            <p>Сұрақтар базасы 100 сұрақтан тұрады. Әр басталған тестте 20 кездейсоқ сұрақ шығады.</p>
+        </div>
+        <div class="test-meta">
+            <strong>Бағыты:</strong> Қазақстан тарихы, географиясы, рәміздері және әскери-патриоттық білім
+        </div>
+    </div>
+
+    <div class="action-row">
+        <button class="action-btn" onclick="startNewTest()">Жаңа 20 сұрақ алу</button>
+        <button class="action-btn" onclick="checkTest()">Жауаптарды тексеру</button>
+    </div>
+
+    <div id="testScore"></div>
+    <div id="testContainer" class="test-list"></div>
+</div>
+
+<div id="helpSection" class="section" style="display:none;">
+    <h2>💡 Көмек</h2>
+    <div class="help-box">
+        <div class="help-disclaimer">
+            Бұл бөлім ақпараттық көмек береді. Нақты құқықтық шешім үшін ресми заң мәтініне немесе кәсіби заңгерге жүгінген дұрыс.
+        </div>
+
+        <p>Әскер, әскери қызмет, шақырту, келісімшарт, құқықтар мен міндеттер туралы сұрағыңызды жазыңыз.</p>
+
+        <div class="help-form">
+            <textarea id="helpQuestion" class="help-textarea" placeholder="Мысалы: Әскерге шақыру жасы қанша? Әскери қызметшінің құқықтары қандай? Келісімшартпен қызмет ету туралы айтып бер."></textarea>
+            <div class="action-row">
+                <button class="action-btn" onclick="answerHelpQuestion()">Жауап алу</button>
+                <button class="action-btn" onclick="fillHelpExample()">Мысал сұрақ</button>
+            </div>
+        </div>
+
+        <div id="helpResponse" class="help-response">
+Қазақстан заңдары бойынша жалпы кеңес осы жерде көрсетіледі.
+
+Кеңес үлгісі:
+"Заң бойынша мәселе жағдайға қарай қаралады. Ең алдымен өз құжаттарыңызды, әскери билет немесе тіркеу анықтамаларын тексеріңіз. Егер құқықтарыңыз бұзылды деп ойласаңыз, ресми органға жазбаша түрде жүгінген дұрыс."
+        </div>
+    </div>
+</div>
+
+<div id="militaryPopup" class="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">&times;</span>
+        <div id="militaryContent"></div>
+    </div>
+</div>
+
+<script>
+const stories = [
+    ["https://img.freepik.com/premium-photo/view-burabay-borovoe-lake-beautiful-mountains-okzhetpes-zhumbaktas_99432-2157.jpg"],
+    ["https://sun9-58.userapi.com/impg/AHqCmHGfEyrlOxMPcrrGXIBuonzbp-zU-eJrnw/gA5kkACmspg.jpg?size=403x604&quality=96&sign=ea42548fe61412357fa88c43046546c2&type=album"],
+    ["https://ile-tany.kz/wp-content/uploads/2023/03/e76c8269-eae3-40c7-bac9-0894f96954ee.jpg"],
+    ["https://pohod.me/wp-content/uploads/2021/12/%D0%90%D0%BB%D1%82%D0%B0%D0%B9-1.jpg"],
+    ["https://kezbe.kz//storage/99/bayanauyl3.jpg"],
+    ["https://kz24.news/wp-content/uploads/2023/11/karkaralinskiy-nats-park.jpg"],
+    ["https://avatars.mds.yandex.net/get-altay/12594487/2a0000018fa4d82ec10e582cf8ba7827d0f9/XXL_height"],
+    ["https://avatars.mds.yandex.net/get-altay/1529265/2a00000184abd0c31966fc5975328e8dd323/XXL"],
+    ["https://avatars.mds.yandex.net/i?id=35a902e9b362cd430114fd623f9f9170_l-5180512-images-thumbs&n=13"],
+    ["https://i.ytimg.com/vi/URlzLd8e4dw/maxresdefault.jpg"],
+    ["https://qazaqgeography.kz/assets/media/sayram-ugamskiy-natsionalnyy-park/sayram-su-nizhnee-ozero-3-2.jpg"],
+    ["https://avatars.mds.yandex.net/i?id=a210d7c37c51eda5c990abc1b0ea59cf_l-5236077-images-thumbs&n=13"],
+    ["https://avatars.mds.yandex.net/i?id=ab86b2fb7e179c05fe787cd307aba7ba_l-5324628-images-thumbs&n=13"],
+    ["https://welcome.kz/ru/assets/images/products/0_gallery/tours/astana-excursions/korgalzhyn/%D0%BE%D0%B7%D0%B5%D1%80%D0%BE-%D0%A2%D0%B5%D0%BD%D0%B3%D0%B8%D0%B7-%D1%84%D0%BB%D0%B0%D0%BC%D0%B8%D0%BD%D0%B3%D0%BE.webp"]
+];
+
+let currentStory = 0;
+let currentIndex = 0;
+let timer;
+
+function openStory(index) {
+    currentStory = index;
+    currentIndex = 0;
+    document.getElementById("viewer").style.display = "flex";
+    showSlide();
+}
+
+function showSlide() {
+    document.getElementById("storyImg").src = stories[currentStory][currentIndex];
+    startProgress();
+    clearTimeout(timer);
+    timer = setTimeout(nextStory, 3000);
+}
+
+function nextStory() {
+    currentIndex++;
+    if (currentIndex < stories[currentStory].length) {
+        showSlide();
+    } else {
+        closeStoryViewer();
+    }
+}
+
+function closeStoryViewer() {
+    clearTimeout(timer);
+    document.getElementById("viewer").style.display = "none";
+}
+
+function startProgress() {
+    const bar = document.getElementById("bar");
+    bar.style.width = "0%";
+    bar.style.transition = "none";
+
+    setTimeout(() => {
+        bar.style.transition = "3s linear";
+        bar.style.width = "100%";
+    }, 50);
+}
+
+function openSection(name) {
+    const kz = document.getElementById("kazakhstanSection");
+    const mil = document.getElementById("militarySection");
+    const test = document.getElementById("testSection");
+    const help = document.getElementById("helpSection");
+
+    kz.style.display = "none";
+    mil.style.display = "none";
+    test.style.display = "none";
+    help.style.display = "none";
+
+    if (name === "kazakhstan") kz.style.display = "block";
+    if (name === "military") mil.style.display = "block";
+    if (name === "test") {
+        test.style.display = "block";
+        if (!currentTestQuestions.length) startNewTest();
+    }
+    if (name === "help") help.style.display = "block";
+}
+
+function openMilitary(type) {
+    const content = document.getElementById("militaryContent");
+
+    if (type === "ant") {
+        content.innerHTML = `
+            <h2>📜 Әскери ант</h2>
+            <p>Мен, Қазақстан Республикасының азаматы, Қарулы Күштердің қатарына кіре отырып ант қабылдаймын және Қазақстан халқы мен оның заңды сайланған Президентіне ақтық демім қалғанша адал болуға ант етемін.</p>
+            <p>Өзіме жүктелген міндеттерді, әскери жарғыларды және командирлер мен бастықтардың бұйрықтарын бұлжытпай орындауға ант етемін.</p>
+            <p>Әскери істі дәйекті оқып-үйренуге, әскери және мемлекеттік құпияны қатаң сақтауға, өз Отанымның мүдделерін ержүрек қорғаушы болуға ант етемін.</p>
+            <img class="content-image" src="https://international.kz/uploads/posts/2025-06/1750950492_1750950459713.png" alt="Әскери ант">
+        `;
+    } else if (type === "tartip") {
+        content.innerHTML = `
+            <h2>⚖️ Әскери тәртіп</h2>
+            <p>Қазақстандағы әскери тәртіп – бұл әскери қызметшілердің заңмен және жарғылармен белгіленген мінез-құлық нормалары мен талаптарының жиынтығы.</p>
+            <h3>1. Маңызы</h3>
+            <p>Әскери тәртіп әскердің тиімді жұмыс істеуінің негізі. Ол бұйрықты орындау, жауапкершілік пен ұйымшылдықты қамтамасыз етеді.</p>
+            <h3>2. Негізгі талаптар</h3>
+            <ul>
+                <li>Бұйрықты уақытында орындау</li>
+                <li>Антқа адал болу</li>
+                <li>Қару мен мүлікті күтіп ұстау</li>
+                <li>Құпияны сақтау</li>
+                <li>Жауапкершілік таныту</li>
+            </ul>
+        `;
+    } else if (type === "dagdy") {
+        content.innerHTML = `
+            <h2>🧭 Әскери дағдылар</h2>
+            <p>Әскери дайындық тек күшпен шектелмейді. Жауынгерге дене қуаты, тәртіп, тактика, техника және психологиялық беріктік қатар қажет.</p>
+            <div class="info-grid">
+                <div class="info-card"><h3>1. Физикалық дайындық</h3><ul><li>Жүгіру, күш жаттығулары</li><li>Төзімділік пен жылдамдық</li><li>Қиын жағдайларға шыдамдылық</li></ul></div>
+                <div class="info-card"><h3>2. Тактикалық дағдылар</h3><ul><li>Ұрыс жүргізу тәсілдері</li><li>Жергілікті жерде бағдарлау: карта, компас</li><li>Жасырыну, қорғану, шабуыл жасау әдістері</li></ul></div>
+                <div class="info-card"><h3>3. Қару қолдану дағдылары</h3><ul><li>Атыс қаруларын дұрыс пайдалану</li><li>Нысанаға дәл ату</li><li>Қару қауіпсіздігін сақтау</li></ul></div>
+                <div class="info-card"><h3>4. Техникалық дағдылар</h3><ul><li>Әскери техниканы басқару</li><li>Байланыс құралдарын қолдану</li><li>Қарапайым жөндеу жұмыстарын білу</li></ul></div>
+                <div class="info-card"><h3>5. Медициналық дағдылар</h3><ul><li>Алғашқы көмек көрсету</li><li>Жарақат алған адамды тасымалдау</li><li>Төтенше жағдайда әрекет ету</li></ul></div>
+                <div class="info-card"><h3>6. Психологиялық дайындық</h3><ul><li>Стресске төзімділік</li><li>Қиын жағдайда тез шешім қабылдау</li><li>Батылдық пен өзін-өзі бақылау</li></ul></div>
+                <div class="info-card"><h3>7. Тәртіп және көшбасшылық дағдылар</h3><ul><li>Бұйрықты орындау</li><li>Командада жұмыс істеу</li><li>Басшылық ету, командирлік қабілет</li></ul></div>
+            </div>
+        `;
+    } else if (type === "fitness") {
+        content.innerHTML = `
+            <h2>🏃 Физикалық дайындық</h2>
+            <div class="fitness-intro">
+                <strong>1. Жүгіру (төзімділік)</strong>
+                <div class="mini-note">Мақсаты: жүрек пен тыныс алу жүйесін шынықтыру, ұзақ жүктемеге бейімделу.</div>
+            </div>
+            <h3>🪖 1 айлық физикалық дайындық жоспары</h3>
+            <table class="plan-table">
+                <thead><tr><th>Апта</th><th>Мақсат</th><th>Жаттығу кестесі</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>1-апта</strong><br>Бейімделу</td><td>Денені жаттығуға үйрету</td><td>Дүйсенбі / Сәрсенбі / Жұма / Сенбі<br>Жүгіру: 1-1.5 км<br>Турник: 3-5 рет x 3 айналым<br>Отжимание: 15-20 рет x 3<br>Пресс: 20-25 рет x 3<br>Планка: 30 сек x 3<br><br>Сейсенбі / Бейсенбі: демалыс немесе жеңіл жүру<br>Жексенбі: толық демалыс</td></tr>
+                    <tr><td><strong>2-апта</strong><br>Күш қосу</td><td>Жүктемені арттыру</td><td>Дүйсенбі / Сәрсенбі / Жұма / Сенбі<br>Жүгіру: 2 км<br>Турник: 5-7 рет x 3<br>Отжимание: 20-25 рет x 3<br>Пресс: 25-30 рет x 3<br>Планка: 40-45 сек x 3</td></tr>
+                    <tr><td><strong>3-апта</strong><br>Даму кезеңі</td><td>Төзімділік пен күшті арттыру</td><td>Дүйсенбі / Сәрсенбі / Жұма<br>Жүгіру: 2.5-3 км<br>Турник: 7-9 рет x 3<br>Отжимание: 25-30 рет x 4<br>Пресс: 30-35 рет x 3<br>Планка: 1 минут x 3<br><br>Сенбі: 1 км жеңіл жүгіру, созылу</td></tr>
+                    <tr><td><strong>4-апта</strong><br>Нәтиже кезеңі</td><td>Әскер деңгейіне жақындау</td><td>Дүйсенбі / Сәрсенбі / Жұма<br>Жүгіру: 3 км<br>Турник: 8-12 рет x 3<br>Отжимание: 30-40 рет x 4<br>Пресс: 35-40 рет x 3<br>Планка: 1-1.5 мин x 3<br><br>Сенбі: тест күні<br>1 км жүгіру (уақытқа), турник - максимум, отжимание - максимум</td></tr>
+                </tbody>
+            </table>
+            <div class="info-grid">
+                <div class="info-card"><h3>1000-3000 метрге жүгіру</h3><ul><li>Мақсаты: жүрек пен тыныс алу жүйесін шынықтыру</li><li>Орташа деңгей: 1 км-ді 4-5 минутта жүгіре алу</li></ul></div>
+                <div class="info-card"><h3>2. Тартылу (турник)</h3><ul><li>Кемінде 8-12 рет тартылу - жақсы деңгей</li><li>Қол, иық және арқа күшін көрсетеді</li></ul></div>
+                <div class="info-card"><h3>3. Жерден көтерілу (отжимание)</h3><ul><li>30-50 рет жасау</li><li>Кеуде, қол және жалпы күшті дамытады</li></ul></div>
+                <div class="info-card"><h3>4. Пресс (іш бұлшықеті)</h3><ul><li>1 минутта 30-40 рет</li><li>Іш бұлшықеттерінің мықтылығын көрсетеді</li></ul></div>
+                <div class="info-card"><h3>5. Жылдамдық</h3><ul><li>100 метрді жылдам жүгіре алу</li><li>Шамамен 13-15 секунд</li></ul></div>
+                <div class="info-card"><h3>6. Жалпы талаптар</h3><ul><li>Денсаулық жақсы болуы керек</li><li>Артық салмақ болмауы тиіс</li><li>Ұзақ жүктемеге шыдай алу</li></ul></div>
+            </div>
+        `;
+    }
+
+    document.getElementById("militaryPopup").style.display = "block";
+}
+
+function closePopup() {
+    document.getElementById("militaryPopup").style.display = "none";
+}
+
+function fillHelpExample() {
+    document.getElementById("helpQuestion").value = "Әскерге шақыру жасы қанша және қандай жағдайда кейінге қалдыру беріледі?";
+    answerHelpQuestion();
+}
+
+function answerHelpQuestion() {
+    const input = document.getElementById("helpQuestion");
+    const output = document.getElementById("helpResponse");
+    const question = input.value.trim().toLowerCase();
+
+    if (!question) {
+        output.textContent = "Сұрағыңызды жазыңыз. Мысалы: әскерге шақыру, кейінге қалдыру, келісімшарт, әскери құқық, тәртіп.";
+        return;
+    }
+
+    let response = "";
+
+    if (question.includes("шақыру") || question.includes("шақырту") || question.includes("жасы") || question.includes("әскерге бару")) {
+        response = `Заң бойынша жалпы кеңес:
+
+Әскерге шақыру мәселесі жасқа, денсаулық жағдайына және әскери есепке байланысты қаралады.
+
+Не істеу керек:
+1. Әскери тіркеу құжаттарын тексеріңіз.
+2. Шақыру қағазындағы күн мен мекемені нақтылаңыз.
+3. Егер кейінге қалдыруға негіз болса, оны құжатпен дәлелдеңіз.
+
+Кеңес:
+Мұндай жағдайда өтінішті ауызша емес, жазбаша түрде берген дұрыс.`;
+    } else if (question.includes("кейінге") || question.includes("қалдыру") || question.includes("оқу") || question.includes("денсаулық")) {
+        response = `Заң бойынша жалпы кеңес:
+
+Кейінге қалдыру оқуына, денсаулығына, отбасылық жағдайына немесе басқа заңды негіздерге байланысты берілуі мүмкін.
+
+Қажетті әрекет:
+1. Анықтама мен құжаттарды жинаңыз.
+2. Әскери комиссариатқа өткізіңіз.
+3. Қабылданған шешімді жазбаша түрде сұраңыз.
+
+Кеңес:
+Құжаттардың көшірмесін өзіңізде сақтап қойған дұрыс.`;
+    } else if (question.includes("келісімшарт") || question.includes("контракт")) {
+        response = `Заң бойынша жалпы кеңес:
+
+Келісімшартпен қызмет ету кезінде адамның жасы, денсаулығы, білімі және жарамдылығы ескеріледі.
+
+Назар аударатын нәрселер:
+1. Қызмет мерзімі
+2. Жалақы мен әлеуметтік төлемдер
+3. Міндеттер мен шектеулер
+4. Келісімшартты тоқтату тәртібі
+
+Кеңес:
+Қол қоймас бұрын барлық тармақты мұқият оқып шығыңыз.`;
+    } else if (question.includes("құқық") || question.includes("міндет")) {
+        response = `Заң бойынша жалпы кеңес:
+
+Әскери қызметшінің құқықтары мен міндеттері заңмен және жарғымен белгіленеді.
+
+Негізгі міндеттер:
+1. Тәртіп сақтау
+2. Заңды бұйрықты орындау
+3. Әскери мүлікті қорғау
+4. Қызметке адал болу
+
+Негізгі құқықтар:
+1. Белгіленген әлеуметтік кепілдіктер
+2. Медициналық көмек
+3. Заңмен қорғалу құқығы
+
+Кеңес:
+Егер құқық бұзылса, оны жазбаша түрде тіркеген дұрыс.`;
+    } else if (question.includes("тәртіп") || question.includes("жаза") || question.includes("жауапкершілік")) {
+        response = `Заң бойынша жалпы кеңес:
+
+Әскери тәртіпті бұзу жағдайға қарай тәртіптік жауапкершілікке әкелуі мүмкін.
+
+Сізге керек:
+1. Өзіңізге қатысты бұйрық немесе актіні сұрау
+2. Түсініктеме беру құқығын пайдалану
+3. Егер келіспесеңіз, шағым түсіру
+
+Кеңес:
+Қандай құжатқа сүйеніп жаза берілгенін нақтылап алыңыз.`;
+    } else if (question.includes("денсаулық") || question.includes("медицин") || question.includes("жарамсыз")) {
+        response = `Заң бойынша жалпы кеңес:
+
+Әскери қызметке жарамдылық медициналық тексеру нәтижесіне байланысты анықталады.
+
+Не істеу керек:
+1. Медициналық құжаттарды жинаңыз
+2. Комиссия қорытындысын алыңыз
+3. Қажет болса қайта қарауға өтініш беріңіз
+
+Кеңес:
+Денсаулыққа қатысты барлық қорытындыны қағаз түрінде сақтаңыз.`;
+    } else if (question.includes("шағым") || question.includes("арыз") || question.includes("сот") || question.includes("прокурат")) {
+        response = `Заң бойынша жалпы кеңес:
+
+Егер құқықтарыңыз бұзылды деп ойласаңыз, шағымды уәкілетті органға немесе тиісті мекемеге жазбаша түрде беруге болады.
+
+Іс-әрекет тәртібі:
+1. Оқиғаның күнін, орнын жазыңыз
+2. Дәлелдерді сақтаңыз
+3. Қысқа әрі нақты арыз жазыңыз
+
+Кеңес:
+Шағым бергенде мерзімді өткізіп алмау маңызды.`;
+    } else if (question.includes("демалыс") || question.includes("отпуск") || question.includes("босату")) {
+        response = `Заң бойынша жалпы кеңес:
+
+Демалыс немесе уақытша босату тәртібі қызмет орны мен жағдайына байланысты қаралады.
+
+Керек нәрселер:
+1. Жазбаша өтініш
+2. Себепті растайтын құжат
+3. Командирдің немесе жауапты тұлғаның шешімі
+
+Кеңес:
+Өтінішті ресми түрде тіркетіп берген дұрыс.`;
+    } else {
+        response = `Заң бойынша жалпы кеңес:
+
+Сұрағыңызды нақтырақ жазыңыз. Мысалы:
+1. Әскерге шақыру жасы қанша?
+2. Кейінге қалдыру қалай беріледі?
+3. Әскери қызметшінің құқықтары қандай?
+4. Келісімшартпен қызмет ету тәртібі қандай?
+5. Шағым қалай жазылады?
+
+Кеңес:
+Мәселе заңға қатысты болса, ресми құжатқа сүйенген дұрыс.`;
+    }
+
+    output.textContent = response;
+}
+
+const questionBank = [
+    { question: "Қазақстан Республикасының астанасы қай қала?", options: ["Алматы", "Астана", "Шымкент", "Қарағанды"], answer: 1 },
+    { question: "Қазақстанның мемлекеттік туының түсі қандай?", options: ["Қызыл", "Жасыл", "Көк", "Ақ"], answer: 2 },
+    { question: "Қазақстанның Елтаңбасында қандай бейне бар?", options: ["Барыс", "Шаңырақ", "Қыран", "Тұлпарсыз күн"], answer: 1 },
+    { question: "Қазақстан тәуелсіздігін қай жылы алды?", options: ["1986", "1991", "1995", "2000"], answer: 1 },
+    { question: "Қазақстан Республикасының мемлекеттік тілі қай тіл?", options: ["Орыс тілі", "Ағылшын тілі", "Қазақ тілі", "Түрік тілі"], answer: 2 },
+    { question: "Қазақстанның ең ірі қалаларының бірі?", options: ["Алматы", "Түркістан", "Талдықорған", "Көкшетау"], answer: 0 },
+    { question: "Қазақстан қай құрлықта орналасқан?", options: ["Еуропа мен Азия", "Тек Еуропа", "Тек Азия", "Африка"], answer: 0 },
+    { question: "Қазақстанның ұлттық валютасы қалай аталады?", options: ["Рубль", "Сом", "Теңге", "Манат"], answer: 2 },
+    { question: "Теңге айналымға қай жылы енгізілді?", options: ["1991", "1993", "1995", "1998"], answer: 1 },
+    { question: "Қазақстанның тұңғыш президенті кім?", options: ["Қасым-Жомарт Тоқаев", "Нұрсұлтан Назарбаев", "Дінмұхамед Қонаев", "Олжас Сүлейменов"], answer: 1 },
+    { question: "Қазақстанның қазіргі Президенті кім?", options: ["Нұрсұлтан Назарбаев", "Қасым-Жомарт Тоқаев", "Иманғали Тасмағамбетов", "Әлихан Смайылов"], answer: 1 },
+    { question: "Қазақстан Республикасының Конституциясы қашан қабылданды?", options: ["1991 жылы", "1993 жылы", "1995 жылы", "2001 жылы"], answer: 2 },
+    { question: "Қазақстанның ең биік тауы қай жүйеде орналасқан?", options: ["Алтай", "Тянь-Шань", "Мұғалжар", "Сарыарқа"], answer: 1 },
+    { question: "Қазақстандағы ең ұзын өзендердің бірі?", options: ["Есіл", "Жайық", "Ертіс", "Талас"], answer: 2 },
+    { question: "Каспий теңізі Қазақстанның қай жағында орналасқан?", options: ["Шығысында", "Оңтүстігінде", "Батысында", "Солтүстігінде"], answer: 2 },
+    { question: "Қазақстан қай мемлекеттермен шектеседі?", options: ["5 мемлекетпен", "3 мемлекетпен", "7 мемлекетпен", "2 мемлекетпен"], answer: 0 },
+    { question: "Қазақстанның ең үлкен көлі?", options: ["Балқаш", "Алакөл", "Каспий теңізі", "Зайсан"], answer: 2 },
+    { question: "Қазақстандағы ғарыш айлағы қалай аталады?", options: ["Сарышаған", "Байқоңыр", "Жетіген", "Қапшағай"], answer: 1 },
+    { question: "Қазақстанда алғашқы адам ғарышқа қай айлақтан ұшты?", options: ["Плесецк", "Байқоңыр", "Қапустин Яр", "Семей"], answer: 1 },
+    { question: "Қазақтың ұлы ақыны кім?", options: ["Шоқан Уәлиханов", "Абай Құнанбайұлы", "Ыбырай Алтынсарин", "Құрманғазы"], answer: 1 },
+    { question: "Қазақтың ұлы ғалымы Шоқанның тегі?", options: ["Құнанбаев", "Уәлиханов", "Жабаев", "Сәтбаев"], answer: 1 },
+    { question: "Қазақстандағы ең ірі мұнайлы өңірлердің бірі?", options: ["Түркістан", "Атырау", "Жамбыл", "Солтүстік Қазақстан"], answer: 1 },
+    { question: "Қазақстанның батысындағы теңіз?", options: ["Арал теңізі", "Балқаш көлі", "Каспий теңізі", "Зайсан көлі"], answer: 2 },
+    { question: "Арал теңізі Қазақстанның қай бөлігінде орналасқан?", options: ["Оңтүстік-батысында", "Солтүстігінде", "Шығысында", "Орталығында"], answer: 0 },
+    { question: "Қазақстандағы ең танымал ұлттық тағамдардың бірі?", options: ["Палау", "Бешбармақ", "Лағман", "Манты"], answer: 1 },
+    { question: "Қазақтың ұлттық музыкалық аспабы?", options: ["Скрипка", "Домбыра", "Флейта", "Гитара"], answer: 1 },
+    { question: "Наурыз мерекесі қай мезгілде тойланады?", options: ["Қыста", "Көктемде", "Жазда", "Күзде"], answer: 1 },
+    { question: "Қазақстанның мемлекеттік әнұраны нені дәріптейді?", options: ["Тек спортты", "Ел бірлігі мен Отанды", "Тек табиғатты", "Тек қалаларды"], answer: 1 },
+    { question: "Қазақстанның ұлттық валютасындағы ұсақ бірлік?", options: ["Тиын", "Сом", "Копейка", "Цент"], answer: 0 },
+    { question: "Қазақстанның ең ірі металлургия орталығының бірі?", options: ["Теміртау", "Қонаев", "Қызылорда", "Түркістан"], answer: 0 },
+    { question: "Семей қаласы несімен белгілі?", options: ["Ғарыш айлағымен", "Ядролық полигон тарихымен", "Тек туризммен", "Тек мақтамен"], answer: 1 },
+    { question: "Қазақстанда көмір өндірісімен танымал өңір?", options: ["Қарағанды", "Маңғыстау", "Алматы", "Түркістан"], answer: 0 },
+    { question: "Қазақстан халқының басым бөлігі қай дінді ұстанады?", options: ["Буддизм", "Ислам", "Индуизм", "Синтоизм"], answer: 1 },
+    { question: "Қазақстан БҰҰ-на қай жылы мүше болды?", options: ["1991", "1992", "1995", "2005"], answer: 1 },
+    { question: "Қазақстанның табиғи байлығының бірі?", options: ["Алмас қоры жоқ", "Мұнай мен газ", "Тек ағаш", "Тек көмір"], answer: 1 },
+    { question: "Балқаш көлінің ерекшелігі неде?", options: ["Толығымен тұщы", "Толығымен тұзды", "Бір бөлігі тұщы, бір бөлігі тұзды", "Жасанды көл"], answer: 2 },
+    { question: "Алтын адам қай жерден табылған?", options: ["Түркістан", "Есік қорғанынан", "Байқоңырдан", "Отырардан"], answer: 1 },
+    { question: "Отырар қандай қала ретінде белгілі?", options: ["Ғарыш қаласы", "Ежелгі мәдениет орталығы", "Тек жаңа қала", "Портты қала"], answer: 1 },
+    { question: "Қожа Ахмет Ясауи кесенесі қай қалада?", options: ["Тараз", "Түркістан", "Шымкент", "Сайрам"], answer: 1 },
+    { question: "Қазақстанның ең ірі мегаполистерінің бірі?", options: ["Алматы", "Рудный", "Жезқазған", "Қосшы"], answer: 0 },
+    { question: "Сарыарқа дегеніміз не?", options: ["Өзен", "Таулы өлке", "Қыратты аймақ", "Теңіз"], answer: 2 },
+    { question: "Қазақстанның солтүстігіндегі ірі өзен?", options: ["Есіл", "Сырдария", "Іле", "Шу"], answer: 0 },
+    { question: "Сырдария өзені қай аймаққа маңызды?", options: ["Оңтүстік өңірге", "Тек батысқа", "Тек солтүстікке", "Тек орталыққа"], answer: 0 },
+    { question: "Қазақ хандығының құрылған ғасыры?", options: ["XIII ғасыр", "XV ғасыр", "XVII ғасыр", "XIX ғасыр"], answer: 1 },
+    { question: "Қазақ хандығын құрған хандар?", options: ["Абылай мен Кенесары", "Керей мен Жәнібек", "Тәуке мен Қасым", "Есім мен Тәуекел"], answer: 1 },
+    { question: "Абылай хан кім болған?", options: ["Ақын", "Қазақ ханы", "Ғалым", "Композитор"], answer: 1 },
+    { question: "Қазақстанның тәуелсіздік күні қашан аталады?", options: ["1 желтоқсан", "16 желтоқсан", "22 наурыз", "30 тамыз"], answer: 1 },
+    { question: "Қазақстан Конституциясы күні қай күн?", options: ["30 тамыз", "16 желтоқсан", "7 мамыр", "25 қазан"], answer: 0 },
+    { question: "7 мамыр Қазақстанда қандай күн?", options: ["Жеңіс күні", "Отан қорғаушылар күні", "Тәуелсіздік күні", "Республика күні"], answer: 1 },
+    { question: "9 мамыр қандай мереке?", options: ["Наурыз", "Жеңіс күні", "Тілдер күні", "Алғыс айту күні"], answer: 1 },
+    { question: "Қазақстан Қарулы Күштері қай жылы құрылды?", options: ["1991", "1992", "1995", "2001"], answer: 1 },
+    { question: "Қазақстан армиясының міндеті не?", options: ["Тек спорт өткізу", "Мемлекетті қорғау", "Тек шеру өткізу", "Тек шекарадан тыс қызмет"], answer: 1 },
+    { question: "Әскери ант нені білдіреді?", options: ["Уақытша уәде", "Отанға адал қызмет ету серті", "Тек мерекелік сөз", "Сайыс ережесі"], answer: 1 },
+    { question: "Әскери тәртіптің негізі?", options: ["Кешігу", "Бұйрықты орындау", "Тек еркіндік", "Жауапсыздық"], answer: 1 },
+    { question: "Әскердегі саптық дайындық нені дамытады?", options: ["Тек сурет салуды", "Тәртіп пен үйлесімділікті", "Тек ән айтуды", "Тек демалысты"], answer: 1 },
+    { question: "Әскери қызметші үшін физикалық дайындық неге керек?", options: ["Тек жарыс үшін", "Қиын жүктемеге төзу үшін", "Тек ойын үшін", "Керек емес"], answer: 1 },
+    { question: "Турник жаттығуы қай бұлшықеттерді дамытады?", options: ["Аяқ қана", "Қол, иық, арқа", "Тек мойын", "Тек саусақ"], answer: 1 },
+    { question: "Отжимание қай дене бөліктерін дамытады?", options: ["Кеуде мен қолды", "Тек тізені", "Тек көзді", "Тек белді"], answer: 0 },
+    { question: "Планка жаттығуы нені дамытады?", options: ["Дене тұрақтылығын", "Тек жылдамдықты", "Тек бойды", "Тек тынысты"], answer: 0 },
+    { question: "Әскери дайындықта карта мен компас не үшін керек?", options: ["Музыка тыңдау үшін", "Бағдарлау үшін", "Сурет салу үшін", "Ас ішу үшін"], answer: 1 },
+    { question: "Радиобайланыс әскери істе не үшін қажет?", options: ["Тек ойын үшін", "Жедел байланыс үшін", "Тек мереке үшін", "Безендіру үшін"], answer: 1 },
+    { question: "Алғашқы көмек көрсету дағдысы неге маңызды?", options: ["Тек дәрігерге", "Жарақат кезінде көмек беру үшін", "Тек спортта", "Қажет емес"], answer: 1 },
+    { question: "Әскери құпияны сақтау нені білдіреді?", options: ["Маңызды мәліметті қорғай білу", "Барлығына айту", "Тек хат жазу", "Фильм көру"], answer: 0 },
+    { question: "Қару қауіпсіздігі нені талап етеді?", options: ["Ұқыпты және ережемен қолдануды", "Қаруды ойыншық көруді", "Кез келген жаққа бағыттауды", "Рұқсатсыз қолдануды"], answer: 0 },
+    { question: "Нысанаға дәл ату үшін не қажет?", options: ["Зейін мен жаттығу", "Тек күш", "Тек жылдамдық", "Тек бой"], answer: 0 },
+    { question: "Стресске төзімділік не үшін керек?", options: ["Қиын жағдайда сабыр сақтау үшін", "Тек мерекеде", "Тек демалыста", "Қажет емес"], answer: 0 },
+    { question: "Командада жұмыс істеу нені күшейтеді?", options: ["Бөлінуді", "Бірлік пен нәтижені", "Тек жеке жарысты", "Тәртіпсіздікті"], answer: 1 },
+    { question: "Командирлік қабілет дегеніміз не?", options: ["Басқаларды қорқыту", "Топты дұрыс басқара білу", "Тек бұйыру", "Тек жазалау"], answer: 1 },
+    { question: "Қазақстан армиясында Отанды қорғау қандай ұғыммен байланысты?", options: ["Жауапкершілікпен", "Ұмытшақтықпен", "Салғырттықпен", "Қызықпен"], answer: 0 },
+    { question: "Шекараны қорғау кімнің маңызды міндеттерінің бірі?", options: ["Тек мұғалімнің", "Қарулы Күштердің", "Тек спортшының", "Тек жүргізушінің"], answer: 1 },
+    { question: "Әскери форма не үшін қажет?", options: ["Тәртіп пен біркелкілікті білдіру үшін", "Тек сән үшін", "Тек мереке үшін", "Тек сурет үшін"], answer: 0 },
+    { question: "Жүгіру жаттығуы нені жақсартады?", options: ["Төзімділікті", "Тек естуді", "Тек бойды", "Тек жазуды"], answer: 0 },
+    { question: "100 метрлік қысқа қашықтық нені дамытады?", options: ["Жылдамдықты", "Тек шыдамдылықты", "Тек тепе-теңдікті", "Тек ойлауды"], answer: 0 },
+    { question: "Пресс жаттығуы қандай бұлшықетті дамытады?", options: ["Іш бұлшықетін", "Тек мойынды", "Тек алақанды", "Тек тізені"], answer: 0 },
+    { question: "Әскерге жарамдылық үшін не маңызды?", options: ["Денсаулық пен төзімділік", "Тек биік бой", "Тек салмақ", "Тек хобби"], answer: 0 },
+    { question: "Қазақстанның Қарулы Күштеріне не кіреді?", options: ["Құрлық әскерлері, әуе қорғанысы, теңіз бөлімдері", "Тек полиция", "Тек мектеп", "Тек спорт клубы"], answer: 0 },
+    { question: "Құрлық әскерлерінің негізгі міндеті?", options: ["Жер үстіндегі қорғаныс", "Тек су астында жүзу", "Тек ұшу", "Тек байланыс"], answer: 0 },
+    { question: "Әуе қорғанысы не үшін қажет?", options: ["Әуе кеңістігін қорғау үшін", "Тек демалу үшін", "Тек мереке үшін", "Тек суретке түсу үшін"], answer: 0 },
+    { question: "Әскери техникамен жұмыс істеу үшін не керек?", options: ["Тәртіп пен білім", "Тек күш", "Тек батылдық", "Тек би"], answer: 0 },
+    { question: "Жауынгердің психологиялық дайындығы нені қамтиды?", options: ["Сабыр мен батылдықты", "Тек ұйқыны", "Тек күлкіні", "Тек серуенді"], answer: 0 },
+    { question: "Отансүйгіштік дегеніміз не?", options: ["Елін сүю және құрметтеу", "Тек ән айту", "Тек ойын", "Тек сапар"], answer: 0 },
+    { question: "Қазақстанның рәміздері қаншау?", options: ["2", "3", "4", "5"], answer: 1 },
+    { question: "Мемлекеттік рәміздерге не жатады?", options: ["Ту, Елтаңба, Әнұран", "Ту мен карта ғана", "Елтаңба мен теңге", "Әнұран мен қала"], answer: 0 },
+    { question: "Қазақстанның туындағы күн нені білдіреді?", options: ["Береке мен өмірді", "Тек ыстықты", "Тек таңды", "Тек ауа райын"], answer: 0 },
+    { question: "Қазақстан туындағы қыран нені білдіреді?", options: ["Еркіндік пен биік мақсатты", "Тек аңшылықты", "Тек жылдамдықты", "Тек көркемдікті"], answer: 0 },
+    { question: "Елтаңбадағы тұлпарлар нені білдіреді?", options: ["Қиял мен еркіндік рухын", "Тек жарысты", "Тек көлікті", "Тек егіншілікті"], answer: 0 },
+    { question: "Қазақстанда Республика күні қай күн?", options: ["25 қазан", "16 желтоқсан", "30 тамыз", "7 мамыр"], answer: 0 },
+    { question: "Қазақстанның оңтүстігіндегі ірі қала?", options: ["Павлодар", "Шымкент", "Көкшетау", "Өскемен"], answer: 1 },
+    { question: "Қазақстанның шығысындағы ірі қала?", options: ["Өскемен", "Атырау", "Тараз", "Ақтау"], answer: 0 },
+    { question: "Қазақстанның батысындағы ірі портты қала?", options: ["Ақтау", "Қостанай", "Семей", "Түркістан"], answer: 0 },
+    { question: "Тараз қаласы қай саламен тарихи маңызды?", options: ["Ежелгі сауда және мәдениет", "Тек ғарыш", "Тек мұнай", "Тек көмір"], answer: 0 },
+    { question: "Алматы қандай мәртебесімен белгілі?", options: ["Бұрынғы астана", "Тек аудан орталығы", "Тек порт қала", "Әскери база ғана"], answer: 0 },
+    { question: "Қазақстанда қай қалада биік таулы мұз айдыны бар?", options: ["Алматы маңында", "Атырауда", "Қостанайда", "Ақтауда"], answer: 0 },
+    { question: "Қазақстанның орталығындағы маңызды өнеркәсіптік аймақ?", options: ["Қарағанды", "Түркістан", "Талдықорған", "Жетісу"], answer: 0 },
+    { question: "Қазақтың батырлық жырлары нені дәріптейді?", options: ["Ерлік пен ел қорғауды", "Тек әзілді", "Тек сауданы", "Тек табиғатты"], answer: 0 },
+    { question: "Бауыржан Момышұлы кім?", options: ["Батыр, қолбасшы, жазушы", "Тек ақын", "Тек әнші", "Тек ғалым"], answer: 0 },
+    { question: "Әлия Молдағұлова кім?", options: ["Ғарышкер", "Ұлы Отан соғысының қаһарманы", "Спортшы", "Композитор"], answer: 1 },
+    { question: "Мәншүк Мәметова кім?", options: ["Медицина ғалымы", "Соғыс қаһарманы", "Күйші", "Суретші"], answer: 1 },
+    { question: "Рақымжан Қошқарбаев немен белгілі?", options: ["Туды Рейхстагқа тіккен батырлардың бірі", "Тек ақындықпен", "Тек спортпен", "Тек саяхатпен"], answer: 0 },
+    { question: "Қазақстандағы әскери оқу орындары не үшін керек?", options: ["Маман офицерлер даярлау үшін", "Тек мереке өткізу үшін", "Тек сапар үшін", "Тек ойын үшін"], answer: 0 },
+    { question: "Әскери жаттығулардың мақсаты?", options: ["Дайындық пен шеберлікті арттыру", "Тек демалу", "Тек музыка тыңдау", "Тек марапат алу"], answer: 0 },
+    { question: "Саптық жүріс нені қалыптастырады?", options: ["Жинақылық пен тәртіпті", "Тек әдемілікті", "Тек көңіл-күйді", "Тек жылдамдықты"], answer: 0 },
+    { question: "Қазақстанның шекара қызметі не істейді?", options: ["Мемлекеттік шекараны күзетеді", "Тек жол салады", "Тек спорт ұйымдастырады", "Тек зерттеу жүргізеді"], answer: 0 },
+    { question: "Отан қорғаушыға ең қажет қасиеттердің бірі?", options: ["Жауапкершілік", "Салғырттық", "Ұмытшақтық", "Қорқақтық"], answer: 0 },
+    { question: "Әскери маманға тән қасиет?", options: ["Ұқыптылық", "Тәртіпсіздік", "Кешігу", "Салқын қарау"], answer: 0 },
+    { question: "Қазақстанның табиғаты қандай?", options: ["Әртүрлі: дала, шөл, тау, көл", "Тек орман", "Тек мұхит", "Тек джунгли"], answer: 0 },
+    { question: "Қазақстанда қандай табиғи аймақтар бар?", options: ["Дала, шөлейт, шөл, тау", "Тек тундра", "Тек саванна", "Тек мұздық"], answer: 0 },
+    { question: "Қазақ халқының дәстүрлі қонақжайлығы нені білдіреді?", options: ["Қонақты құрметтеп қарсы алу", "Тек сыйлық күту", "Тек ресми сөз", "Тек ойын"], answer: 0 },
+    { question: "Отанды сүю неден басталады?", options: ["Тілді, тарихты, жерді құрметтеуден", "Тек саяхаттан", "Тек сыйлықтан", "Тек музыкадан"], answer: 0 },
+    { question: "Қазақстанның жер көлемі бойынша әлемдегі орны шамамен қай қатарда?", options: ["9-орын", "20-орын", "3-орын", "15-орын"], answer: 0 },
+    { question: "Қазақстандағы ең белгілі қорықтардың бірі?", options: ["Ақсу-Жабағылы", "Медеу", "Байқоңыр", "Қапшағай"], answer: 0 },
+    { question: "Бурабай немен танымал?", options: ["Көркем табиғатымен", "Тек зауыттарымен", "Тек шахтамен", "Тек портпен"], answer: 0 },
+    { question: "Шарын шатқалы қай ерекшелігімен әйгілі?", options: ["Терең шатқал табиғатымен", "Тек мұнайымен", "Тек қарымен", "Тек портпен"], answer: 0 },
+    { question: "Көлсай көлдері қай үшін танымал?", options: ["Әсем тау көлдерімен", "Тек өндірісімен", "Тек әскери базасымен", "Тек вокзалмен"], answer: 0 },
+    { question: "Қазақстан жастары үшін әскери-патриоттық тәрбие не береді?", options: ["Отанға жауапкершілік сезімін", "Тек демалысты", "Тек ойын-сауықты", "Тек жарысты"], answer: 0 }
+];
+
+const activeQuestionBank = questionBank.slice(0, 100);
+let currentTestQuestions = [];
+
+function shuffleArray(items) {
+    const array = [...items];
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function startNewTest() {
+    currentTestQuestions = shuffleArray(activeQuestionBank).slice(0, 20);
+    renderTest();
+    document.getElementById("testScore").innerHTML = "";
+}
+
+function renderTest() {
+    const container = document.getElementById("testContainer");
+    container.innerHTML = currentTestQuestions.map((item, index) => `
+        <div class="question-card" id="question-${index}">
+            <h3 class="question-title">${index + 1}. ${item.question}</h3>
+            ${item.options.map((option, optionIndex) => `
+                <label class="option-item">
+                    <input type="radio" name="question-${index}" value="${optionIndex}">
+                    ${option}
+                </label>
+            `).join("")}
+            <div class="answer-note" id="answer-note-${index}"></div>
+        </div>
+    `).join("");
+}
+
+function checkTest() {
+    if (!currentTestQuestions.length) {
+        startNewTest();
+        return;
+    }
+
+    let correctCount = 0;
+
+    currentTestQuestions.forEach((item, index) => {
+        const card = document.getElementById(`question-${index}`);
+        const selected = document.querySelector(`input[name="question-${index}"]:checked`);
+        const note = document.getElementById(`answer-note-${index}`);
+
+        card.classList.remove("correct", "incorrect");
+
+        if (selected && Number(selected.value) === item.answer) {
+            correctCount += 1;
+            card.classList.add("correct");
+            note.textContent = "Дұрыс жауап!";
+            note.style.color = "#15803d";
+        } else {
+            card.classList.add("incorrect");
+            note.textContent = `Қате. Дұрыс жауап: ${item.options[item.answer]}`;
+            note.style.color = "#b91c1c";
+        }
+    });
+
+    document.getElementById("testScore").innerHTML = `
+        <div class="score-box">
+            <h3>Нәтиже: ${correctCount} / ${currentTestQuestions.length}</h3>
+            <p>${correctCount >= 16 ? "Өте жақсы! Қазақстан туралы біліміңіз мықты екен." : correctCount >= 10 ? "Жақсы нәтиже! Тағы бір қайталап, одан да жоғары ұпай жинай аласыз." : "Жақсы бастама! Қайта орындап, біліміңізді нығайтыңыз."}</p>
+        </div>
+    `;
+}
+
+new Chart(document.getElementById("populationChart"), {
+    type: "line",
+    data: {
+        labels: ["1991", "2000", "2010", "2015", "2020", "2023", "2026"],
+        datasets: [{
+            label: "Халық саны (млн)",
+            data: [17.2, 15.5, 16.8, 18.1, 19.5, 20.3, 20.8],
+            borderColor: "#0077b6",
+            backgroundColor: "rgba(0,119,182,0.2)",
+            tension: 0.3,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true
+    }
+});
+</script>
+
+</body>
+</html>
